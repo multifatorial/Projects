@@ -1,0 +1,20 @@
+# Projeto: Scanner de Portas Simples
+# Autor: Carlos
+# Descrição: Verifica se determinadas portas estão abertas em um IP
+
+import socket
+
+alvo = input("192.168.1.1:  )
+portas = [21, 22, 80, 443, 8080]
+
+print(f"\nIniciando varredura em {alvo}...\n")
+
+for porta in portas:
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    socket.setdefaulttimeout(1)
+    resultado = sock.connect_ex((alvo, porta))
+    if resultado == 0:
+        print(f"[+] Porta {porta} aberta")
+    sock.close()
+
+print("\nVarredura concluída.")
